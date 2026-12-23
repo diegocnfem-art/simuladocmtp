@@ -172,11 +172,10 @@ details.texto-apoio summary::before { content:'📖'; margin-right:8px; }
     </div>
 
     <div id="pix-box" class="hidden" style="text-align:center">
-      <p style="margin:0 0 8px"><strong>Pague R$ 5,00 pelo Pix</strong> para liberar seu acesso.</p>
-      <img id="pix-qr" alt="QR Code Pix" style="width:220px;max-width:100%;border-radius:8px">
-      <p style="font-size:.9rem;margin:10px 0 4px">Chave Pix:</p>
-      <code id="pix-chave" style="word-break:break-all;font-size:.85rem">00140d7a-852c-48d3-8efe-ef295678b28e</code><br>
-      <button type="button" class="start-btn" style="margin-top:8px" onclick="copiarPix()">Copiar chave Pix</button>
+      <p style="margin:0 0 12px"><strong>Escolha o seu plano</strong> para liberar o acesso.</p>
+      <a class="start-btn" style="display:block;margin:0 0 10px;text-decoration:none" href="https://mpago.li/2CAi9RK" target="_blank" rel="noopener">Plano Mensal</a>
+      <a class="start-btn" style="display:block;margin:0 0 10px;text-decoration:none" href="https://mpago.li/1E64on1" target="_blank" rel="noopener">Plano Trimestral</a>
+      <p style="font-size:.85rem;margin:4px 0 0">O pagamento abre no Mercado Pago, numa nova aba.</p>
       <p style="font-size:.9rem;margin:12px 0 0">Depois do pagamento, o acesso é liberado e a senha chega no e-mail cadastrado. No primeiro acesso você cria uma senha nova.</p>
     </div>
 
@@ -212,7 +211,7 @@ details.texto-apoio summary::before { content:'📖'; margin-right:8px; }
 
   <div id="acessos-view" class="card" style="display:none;padding:20px">
     <h2 style="margin-top:0">Pedidos de acesso</h2>
-    <p style="font-size:.9rem">Confira o Pix de R$ 5,00 antes de liberar. Ao liberar, o sistema cria uma senha provisória e envia para o e-mail do aluno.</p>
+    <p style="font-size:.9rem">Confira o pagamento no Mercado Pago (plano mensal ou trimestral) antes de liberar. Ao liberar, o sistema cria uma senha provisória e envia para o e-mail do aluno.</p>
     <button class="header-btn" onclick="carregarPedidos()">Atualizar lista</button>
     <div id="acessos-lista" style="margin-top:15px"></div>
   </div>
@@ -511,9 +510,8 @@ async function solicitarAcesso() {
   msg('login-msg', 'Enviando pedido...', true);
   const r = await chamar('solicitar', { nome, email, serie });
   if (!r.ok) { msg('login-msg', r.msg || 'Erro ao enviar pedido.'); return; }
-  // Pedido registrado: mostra o Pix no lugar do formulário
+  // Pedido registrado: mostra os planos no lugar do formulário
   $('form-solicitar').classList.add('hidden');
-  $('pix-qr').src = PIX_QR_SRC;
   $('pix-box').classList.remove('hidden');
   msg('login-msg', r.msg, true);
 }
